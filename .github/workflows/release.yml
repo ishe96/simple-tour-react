@@ -1,8 +1,9 @@
 name: Release
 
+# Runs only when started by hand (Actions > Release > Run workflow),
+# so nothing is published to npm without a deliberate trigger.
 on:
-  push:
-    branches: [master]
+  workflow_dispatch:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -13,6 +14,7 @@ permissions:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
