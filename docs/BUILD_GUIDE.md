@@ -400,8 +400,10 @@ Releases use **Changesets**:
 
 1. After a change, run `pnpm changeset`, pick the packages, choose patch, minor or major, and write a one-line summary.
 2. Commit the generated file in `.changeset/` along with your code.
-3. When the commit reaches `main`, `.github/workflows/release.yml` opens a "Version Packages" pull request that bumps versions and writes changelogs.
-4. Merging that pull request publishes both packages to npm with provenance.
+3. When you are ready to release, start the **Release** workflow by hand from the Actions tab (Run workflow on `master`). With pending changesets it opens a "Version Packages" pull request that bumps versions and writes changelogs.
+4. Merge that pull request, then run the **Release** workflow again. With no pending changesets it publishes any unpublished versions of both packages to npm with provenance.
+
+The workflow never runs on push, so merging to `master` never publishes on its own.
 
 The config marks the two packages as `fixed`, so they always share a version number.
 
