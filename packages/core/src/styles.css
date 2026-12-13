@@ -1,0 +1,183 @@
+:root {
+  --st-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --st-bg: #ffffff;
+  --st-fg: #111827;
+  --st-muted: #6b7280;
+  --st-border: #e5e7eb;
+  --st-accent: #4f46e5;
+  --st-accent-fg: #ffffff;
+  --st-overlay-color: 15, 23, 42;
+  --st-radius: 12px;
+  --st-button-radius: 8px;
+  --st-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08);
+  --st-width: 320px;
+  --st-padding: 16px;
+  --st-duration: 180ms;
+}
+
+.st-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--st-duration) ease;
+}
+
+.st-overlay--visible {
+  opacity: 1;
+}
+
+.st-overlay__path {
+  fill: rgba(var(--st-overlay-color), var(--st-overlay-opacity, 0.55));
+  pointer-events: auto;
+}
+
+.st-blocker {
+  position: fixed;
+  display: none;
+  background: transparent;
+}
+
+.st-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--st-width), calc(100vw - 16px));
+  padding: var(--st-padding);
+  background: var(--st-bg);
+  color: var(--st-fg);
+  font-family: var(--st-font);
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: var(--st-radius);
+  box-shadow: var(--st-shadow);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--st-duration) ease, transform var(--st-duration) ease;
+  outline: none;
+}
+
+.st-tooltip--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.st-tooltip.st-tooltip--center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-50% + 4px));
+}
+
+.st-tooltip.st-tooltip--center.st-tooltip--visible {
+  transform: translate(-50%, -50%);
+}
+
+.st-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--st-bg);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.st-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.st-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.st-close {
+  flex-shrink: 0;
+  margin: -6px -6px 0 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--st-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.st-close:hover {
+  background: var(--st-border);
+  color: var(--st-fg);
+}
+
+.st-content {
+  color: var(--st-fg);
+}
+
+.st-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.st-progress {
+  color: var(--st-muted);
+  font-size: 12px;
+}
+
+.st-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.st-button {
+  padding: 6px 14px;
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-button-radius);
+  background: var(--st-bg);
+  color: var(--st-fg);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.st-button--primary {
+  border-color: var(--st-accent);
+  background: var(--st-accent);
+  color: var(--st-accent-fg);
+}
+
+.st-button--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--st-muted);
+}
+
+.st-button:focus-visible,
+.st-close:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 2px;
+}
+
+[dir="rtl"] .st-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-overlay,
+  .st-tooltip {
+    transition: none;
+  }
+}

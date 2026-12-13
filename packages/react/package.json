@@ -1,0 +1,49 @@
+{
+  "name": "simple-tour-react",
+  "version": "0.1.0",
+  "description": "Accessible, customizable product tours and onboarding walkthroughs for React and Next.js.",
+  "license": "MIT",
+  "author": "Isheanesu Madamombe",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ishe96/simple-tour-react.git",
+    "directory": "packages/react"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["react", "nextjs", "tour", "onboarding", "walkthrough", "product-tour", "guide"],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "check:exports": "publint && attw --pack . --profile node16 --exclude-entrypoints styles.css"
+  },
+  "dependencies": {
+    "simple-tour-core": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}
